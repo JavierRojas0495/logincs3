@@ -1,0 +1,47 @@
+/* ============================================
+   VARIABLES CSS GLOBALES
+   ============================================ */
+
+:root {
+    /* Colores Principales - MODIFICABLES */
+    --color-primary: #0f172a;
+    --color-primary-hover: #1e293b;
+    --color-secondary: #64748b;
+    --color-accent: #3b82f6;
+    --color-success: #10b981;
+    --color-danger: #ef4444;
+    --color-warning: #f59e0b;
+    --color-info: #06b6d4;
+    
+    /* UI */
+    --color-sidebar: #1e293b;
+    --color-sidebar-hover: #334155;
+    --color-sidebar-active: #3b82f6;
+    --color-header: #ffffff;
+    --color-background: #f8fafc;
+    --color-card: #ffffff;
+    --color-text: #0f172a;
+    --color-text-light: #64748b;
+    --color-text-lighter: #94a3b8;
+    --color-border: #e2e8f0;
+    
+    /* Estados Logística */
+    --color-en-transito: #3b82f6;
+    --color-entregado: #10b981;
+    --color-pendiente: #f59e0b;
+    --color-retrasado: #ef4444;
+    --color-programado: #8b5cf6;
+    
+    /* Efectos */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 20px rgba(0,0,0,0.12);
+    --shadow-xl: 0 20px 30px rgba(0,0,0,0.15);
+    
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    
+    --transition: all 0.3s ease;
+}

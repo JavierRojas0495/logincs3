@@ -1,0 +1,672 @@
+<!-- PANTALLA 3: DASHBOARD -->
+<div class="dashboard-screen" id="dashboardScreen">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">SILOGTRAN</div>
+            <button class="toggle-sidebar-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="menu-item">
+                <a class="menu-link active" href="#" onclick="return false;">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('basicos'); return false;">
+                    <i class="fas fa-list"></i>
+                    <span>Básicos</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-basicos">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Actividad Económica</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Analista</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Autorización</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Banco</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Barrio</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cargo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Carrocería</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">CausaModulo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Ciudad</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Clase Vehículo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Color</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Empaque</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Empresa</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('calidad'); return false;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Calidad</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-calidad">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Actividades Calidad</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Auditoría</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Hallazgo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Mapa Proceso</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Motivo Hallazgo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Plan Auditoría</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Programa Auditoría</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Proyecto</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Quejas/Sugerencias</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('contable'); return false;">
+                    <i class="fas fa-calculator"></i>
+                    <span>Contable</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-contable">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Activo Fijo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cierre Contable Sistema</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cierre Contable Mensual</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Clase Cuenta</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Configuración Cuenta Informe</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Consulta Contable</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cuenta</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Grupo Cuenta</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Medios Magnéticos</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('despacho'); return false;">
+                    <i class="fas fa-truck"></i>
+                    <span>Despacho</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-despacho">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Agenda Comercial</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Atención Cliente</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Bloqueo Manifiesto</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">CheckList</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Comodato</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cotización</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cubicaje</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cumplimiento Manifiesto</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Entrega Contenedor</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Enturnamiento</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('financiero'); return false;">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Financiero</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-financiero">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Caja</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Caja General</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cartera</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cartera Transportador</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Causación</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cierre Módulo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Comprobante Egreso</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Comprobante Ingreso</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Comprobante Retención Recepción</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Factura</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('gerencia'); return false;">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Gerencia</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-gerencia">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Informes</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('indicadores'); return false;">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Indicadores</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-indicadores">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Ind</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Indicadores Cliente</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('internacional'); return false;">
+                    <i class="fas fa-globe"></i>
+                    <span>Internacional</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-internacional">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cartaporte Carretera</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cumplido CartaPorte</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Declaración Tránsito Aduanero</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Manifiesto Carga Internacional</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('inventario'); return false;">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventario</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-inventario">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Artículo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Bodega</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Estructura</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Indicadores</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Inventario CEDI</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Movimiento</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Movimiento Inventario</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Solicitud Alistamiento</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Ubicación</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">VIN</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Zona</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('maestros'); return false;">
+                    <i class="fas fa-users"></i>
+                    <span>Maestros</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-maestros">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Aduana</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Agencia</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">API</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Aseguradora</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Auditorio Envío Correo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Bloqueo Cliente</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Bloqueo Tercero</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Bloqueo Vehículo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Buque</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Capacitación</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Centro Costo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Clasificación Flota</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cliente</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Consignatario</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Contenedor</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('mantenimiento'); return false;">
+                    <i class="fas fa-wrench"></i>
+                    <span>Mantenimiento</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-mantenimiento">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Característica</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Clase Tarea</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Componente</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Concepto Costo Equipo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Costo Equipo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Costo Equipo Lote</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Costo Fijo Equipo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Orden Servicio</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Orden de Trabajo</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Sistema</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Tarea</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" onclick="toggleSubmenu('niif'); return false;">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>NIIF</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </a>
+                <ul class="submenu" id="submenu-niif">
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cierre Contable NIIF</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Clase Cuenta NIIF</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Concepto NIIF</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Configuración Cuenta Informe NIIF</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Consulta Contable NIIF</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Cuenta NIIF</a></li>
+                    <li><a href="#" class="submenu-link" onclick="return false;">Grupo Cuenta NIIF</a></li>
+                </ul>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-left">
+                <div class="header-logos">
+                    <div class="header-logo-medium">LOGO EMPRESA</div>
+                    <div class="header-logo-small">SILOGTRAN</div>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar en el sistema...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="centro-costo-selector" onclick="cambiarCentroCosto()">
+                    <i class="fas fa-building"></i>
+                    <span id="currentCentroCosto">Bogotá</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">5</span>
+                </div>
+
+                <div class="user-menu" onclick="toggleUserDropdown()">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <div class="user-name" id="dashboardUserName">Juan Díaz</div>
+                        <div class="user-role">Administrador</div>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" onclick="return false;">
+                            <i class="fas fa-user"></i>
+                            <span>Mi Perfil</span>
+                        </a>
+                        <a href="#" onclick="return false;">
+                            <i class="fas fa-cog"></i>
+                            <span>Configuración</span>
+                        </a>
+                        <a href="#" onclick="cerrarSesion(); return false;">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Cerrar Sesión</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="dashboard-content">
+            <div class="page-header">
+                <h1>Dashboard Principal</h1>
+                <div class="breadcrumb">
+                    <a href="#">Inicio</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Dashboard</span>
+                </div>
+            </div>
+
+            <!-- METRICS CARDS -->
+            <div class="metrics-grid">
+                <div class="metric-card" style="--metric-color: var(--color-accent); --metric-bg: rgba(59, 130, 246, 0.1);">
+                    <div class="metric-header">
+                        <div class="metric-title">Envíos Activos</div>
+                        <div class="metric-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value">1,247</div>
+                    <div class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+12.5% vs mes anterior</span>
+                    </div>
+                </div>
+
+                <div class="metric-card" style="--metric-color: var(--color-success); --metric-bg: rgba(16, 185, 129, 0.1);">
+                    <div class="metric-header">
+                        <div class="metric-title">Entregas Completadas</div>
+                        <div class="metric-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value">3,892</div>
+                    <div class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+8.3% vs mes anterior</span>
+                    </div>
+                </div>
+
+                <div class="metric-card" style="--metric-color: var(--color-warning); --metric-bg: rgba(245, 158, 11, 0.1);">
+                    <div class="metric-header">
+                        <div class="metric-title">Vehículos en Ruta</div>
+                        <div class="metric-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value">156</div>
+                    <div class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+5.2% vs semana anterior</span>
+                    </div>
+                </div>
+
+                <div class="metric-card" style="--metric-color: var(--color-danger); --metric-bg: rgba(239, 68, 68, 0.1);">
+                    <div class="metric-header">
+                        <div class="metric-title">Alertas Pendientes</div>
+                        <div class="metric-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <div class="metric-value">23</div>
+                    <div class="metric-change negative">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>-15.8% vs ayer</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD GRID -->
+            <div class="dashboard-grid">
+                <!-- ENVÍOS RECIENTES -->
+                <div class="card col-span-8">
+                    <div class="card-header">
+                        <h3 class="card-title">Envíos Recientes</h3>
+                        <div class="card-actions">
+                            <button class="card-action-btn"><i class="fas fa-filter"></i></button>
+                            <button class="card-action-btn"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Manifiesto</th>
+                                    <th>Origen</th>
+                                    <th>Destino</th>
+                                    <th>Cliente</th>
+                                    <th>Estado</th>
+                                    <th>Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>MAN-2025-0847</strong></td>
+                                    <td>Bogotá</td>
+                                    <td>Medellín</td>
+                                    <td>Almacenes Éxito</td>
+                                    <td><span class="badge badge-en-transito"><i class="fas fa-circle"></i> En Tránsito</span></td>
+                                    <td>20/10/2025</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MAN-2025-0846</strong></td>
+                                    <td>Cali</td>
+                                    <td>Barranquilla</td>
+                                    <td>Carrefour</td>
+                                    <td><span class="badge badge-entregado"><i class="fas fa-circle"></i> Entregado</span></td>
+                                    <td>20/10/2025</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MAN-2025-0845</strong></td>
+                                    <td>Medellín</td>
+                                    <td>Bogotá</td>
+                                    <td>Falabella</td>
+                                    <td><span class="badge badge-pendiente"><i class="fas fa-circle"></i> Pendiente</span></td>
+                                    <td>19/10/2025</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MAN-2025-0844</strong></td>
+                                    <td>Bogotá</td>
+                                    <td>Cali</td>
+                                    <td>Homecenter</td>
+                                    <td><span class="badge badge-retrasado"><i class="fas fa-circle"></i> Retrasado</span></td>
+                                    <td>19/10/2025</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MAN-2025-0843</strong></td>
+                                    <td>Barranquilla</td>
+                                    <td>Cartagena</td>
+                                    <td>Olímpica</td>
+                                    <td><span class="badge badge-programado"><i class="fas fa-circle"></i> Programado</span></td>
+                                    <td>21/10/2025</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- RENDIMIENTO MENSUAL -->
+                <div class="card col-span-4">
+                    <div class="card-header">
+                        <h3 class="card-title">Rendimiento Mensual</h3>
+                    </div>
+                    <div style="text-align: center; padding: 2rem 0;">
+                        <div class="circular-progress">
+                            <svg width="120" height="120">
+                                <circle class="circular-progress-bg" cx="60" cy="60" r="52"></circle>
+                                <circle class="circular-progress-fill" cx="60" cy="60" r="52" 
+                                        stroke-dasharray="326.73" stroke-dashoffset="81.68"></circle>
+                            </svg>
+                            <div class="circular-progress-text">75%</div>
+                        </div>
+                        <p style="margin-top: 1rem; color: var(--color-text-light);">Meta de entregas alcanzada</p>
+                        <div class="progress-bar" style="margin-top: 1.5rem;">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.85rem; color: var(--color-text-light);">
+                            <span>2,919 / 3,892</span>
+                            <span>Entregas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ESTADO DE FLOTA -->
+                <div class="card col-span-6">
+                    <div class="card-header">
+                        <h3 class="card-title">Estado de Flota</h3>
+                        <div class="card-actions">
+                            <button class="card-action-btn"><i class="fas fa-sync"></i></button>
+                        </div>
+                    </div>
+                    <div class="vehicle-grid">
+                        <div class="vehicle-item">
+                            <div class="vehicle-icon" style="color: var(--color-en-transito);">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="vehicle-id">VH-001</div>
+                            <div class="vehicle-status">
+                                <span class="badge badge-en-transito">En Ruta</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-item">
+                            <div class="vehicle-icon" style="color: var(--color-success);">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="vehicle-id">VH-002</div>
+                            <div class="vehicle-status">
+                                <span class="badge badge-entregado">Disponible</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-item">
+                            <div class="vehicle-icon" style="color: var(--color-warning);">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="vehicle-id">VH-003</div>
+                            <div class="vehicle-status">
+                                <span class="badge badge-pendiente">Cargando</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-item">
+                            <div class="vehicle-icon" style="color: var(--color-danger);">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="vehicle-id">VH-004</div>
+                            <div class="vehicle-status">
+                                <span class="badge badge-retrasado">Mantenimiento</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-item">
+                            <div class="vehicle-icon" style="color: var(--color-en-transito);">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="vehicle-id">VH-005</div>
+                            <div class="vehicle-status">
+                                <span class="badge badge-en-transito">En Ruta</span>
+                            </div>
+                        </div>
+                        <div class="vehicle-item">
+                            <div class="vehicle-icon" style="color: var(--color-success);">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="vehicle-id">VH-006</div>
+                            <div class="vehicle-status">
+                                <span class="badge badge-entregado">Disponible</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTIVIDAD RECIENTE -->
+                <div class="card col-span-6">
+                    <div class="card-header">
+                        <h3 class="card-title">Actividad Reciente</h3>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">Hace 5 minutos</div>
+                            <div class="timeline-content">
+                                <strong>MAN-2025-0847</strong> salió de Bogotá con destino a Medellín
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">Hace 15 minutos</div>
+                            <div class="timeline-content">
+                                <strong>MAN-2025-0846</strong> fue entregado exitosamente en Barranquilla
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">Hace 32 minutos</div>
+                            <div class="timeline-content">
+                                Nueva cotización generada para <strong>Almacenes Éxito</strong>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">Hace 1 hora</div>
+                            <div class="timeline-content">
+                                <strong>VH-004</strong> ingresó a mantenimiento preventivo
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">Hace 2 horas</div>
+                            <div class="timeline-content">
+                                Nuevo cliente registrado: <strong>Distribuidora Nacional</strong>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">Hace 3 horas</div>
+                            <div class="timeline-content">
+                                <strong>MAN-2025-0845</strong> programado para salida mañana
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOP CLIENTES -->
+                <div class="card col-span-4">
+                    <div class="card-header">
+                        <h3 class="card-title">Top Clientes del Mes</h3>
+                    </div>
+                    <div style="padding: 0.5rem 0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--color-border);">
+                            <div>
+                                <div style="font-weight: 600; color: var(--color-text);">Almacenes Éxito</div>
+                                <div style="font-size: 0.85rem; color: var(--color-text-light);">247 envíos</div>
+                            </div>
+                            <div style="font-size: 1.25rem; font-weight: 700; color: var(--color-accent);">$124M</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--color-border);">
+                            <div>
+                                <div style="font-weight: 600; color: var(--color-text);">Carrefour</div>
+                                <div style="font-size: 0.85rem; color: var(--color-text-light);">189 envíos</div>
+                            </div>
+                            <div style="font-size: 1.25rem; font-weight: 700; color: var(--color-accent);">$98M</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--color-border);">
+                            <div>
+                                <div style="font-weight: 600; color: var(--color-text);">Falabella</div>
+                                <div style="font-size: 0.85rem; color: var(--color-text-light);">156 envíos</div>
+                            </div>
+                            <div style="font-size: 1.25rem; font-weight: 700; color: var(--color-accent);">$87M</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--color-border);">
+                            <div>
+                                <div style="font-weight: 600; color: var(--color-text);">Homecenter</div>
+                                <div style="font-size: 0.85rem; color: var(--color-text-light);">134 envíos</div>
+                            </div>
+                            <div style="font-size: 1.25rem; font-weight: 700; color: var(--color-accent);">$72M</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
+                            <div>
+                                <div style="font-weight: 600; color: var(--color-text);">Olímpica</div>
+                                <div style="font-size: 0.85rem; color: var(--color-text-light);">112 envíos</div>
+                            </div>
+                            <div style="font-size: 1.25rem; font-weight: 700; color: var(--color-accent);">$61M</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RUTAS PRINCIPALES -->
+                <div class="card col-span-8">
+                    <div class="card-header">
+                        <h3 class="card-title">Rutas Principales</h3>
+                    </div>
+                    <div style="padding: 0.5rem 0;">
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600; color: var(--color-text);">Bogotá → Medellín</span>
+                                <span style="color: var(--color-text-light);">342 envíos</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%; background: linear-gradient(90deg, var(--color-accent) 0%, #2563eb 100%);"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600; color: var(--color-text);">Cali → Barranquilla</span>
+                                <span style="color: var(--color-text-light);">287 envíos</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 72%; background: linear-gradient(90deg, var(--color-success) 0%, #059669 100%);"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600; color: var(--color-text);">Medellín → Bogotá</span>
+                                <span style="color: var(--color-text-light);">234 envíos</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 58%; background: linear-gradient(90deg, var(--color-warning) 0%, #d97706 100%);"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600; color: var(--color-text);">Bogotá → Cali</span>
+                                <span style="color: var(--color-text-light);">198 envíos</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 49%; background: linear-gradient(90deg, var(--color-info) 0%, #0891b2 100%);"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600; color: var(--color-text);">Barranquilla → Cartagena</span>
+                                <span style="color: var(--color-text-light);">156 envíos</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 39%; background: linear-gradient(90deg, var(--color-programado) 0%, #7c3aed 100%);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

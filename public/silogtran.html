@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILOGTRAN - Sistema de Logística</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            /* Colores Principales - MODIFICABLES */
+            --color-primary: #0f172a;
+            --color-primary-hover: #1e293b;
+            --color-secondary: #64748b;
+            --color-accent: #3b82f6;
+            --color-success: #10b981;
+            --color-danger: #ef4444;
+            --color-warning: #f59e0b;
+            --color-info: #06b6d4;
+            
+            /* UI */
+            --color-sidebar: #1e293b;
+            --color-sidebar-hover: #334155;
+            --color-sidebar-active: #3b82f6;
+            --color-header: #ffffff;
+            --color-background: #f8fafc;
+            --color-card: #ffffff;
+            --color-text: #0f172a;
+            --color-text-light: #64748b;
+            --color-text-lighter: #94a3b8;
+            --color-border: #e2e8f0;
+            
+            /* Estados Logística */
+            --color-en-transito: #3b82f6;
+            --color-entregado: #10b981;
+            --color-pendiente: #f59e0b;
+            --color-retrasado: #ef4444;
+            --color-programado: #8b5cf6;
+            
+            /* Efectos */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 20px rgba(0,0,0,0.12);
+            --shadow-xl: 0 20px 30px rgba(0,0,0,0.15);
+            
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--color-background);
+            color: var(--color-text);
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           PANTALLA 1: LOGIN
+        ============================================ */
+        #loginScreen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #loginScreen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            background: var(--color-card);
+            padding: 3rem;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            width: 90%;
+            max-width: 450px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-large {
+            width: 200px;
+            height: 120px;
+            border: 3px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            font-weight: 600;
+        }
+
+        .logo-medium {
+            width: 150px;
+            height: 80px;
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            background: var(--color-background);
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        .logo-small {
+            width: 100px;
+            height: 50px;
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto 0;
+            background: var(--color-background);
+            font-size: 0.7rem;
+            color: var(--color-text-lighter);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-light);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--color-card);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--color-text-light);
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--color-accent);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-accent) 0%, #2563eb 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .forgot-password a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #fee;
+            color: var(--color-danger);
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* ============================================
+           PANTALLA 2: CENTRO DE COSTO
+        ============================================ */
+        #centroCostoScreen {
+            min-height: 100vh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #centroCostoScreen::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: movePattern 20s linear infinite;
+        }
+
+        @keyframes movePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .centro-container {
+            position: relative;
+            z-index: 1;
+            background: var(--color-card);
+            padding: 3rem;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            width: 90%;
+            max-width: 500px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-message h2 {
+            font-size: 1.75rem;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-message p {
+            color: var(--color-text-light);
+            font-size: 1rem;
+        }
+
+        .select-wrapper {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .select-wrapper select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            background: var(--color-card);
+            cursor: pointer;
+            transition: var(--transition);
+            appearance: none;
+        }
+
+        .select-wrapper::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--color-text-light);
+        }
+
+        .select-wrapper select:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .button-group .btn {
+            flex: 1;
+        }
+
+        /* ============================================
+           PANTALLA 3: DASHBOARD
+        ============================================ */
+        #dashboardScreen {
+            display: none;
+            min-height: 100vh;
+            background: var(--color-background);
+        }
+
+        /* Header */
+        .dashboard-header {
+            background: var(--color-header);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-logos {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-logo-empresa {
+            width: 120px;
+            height: 50px;
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--color-text-lighter);
+            background: var(--color-background);
+        }
+
+        .header-logo-silogtran {
+            width: 80px;
+            height: 35px;
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: var(--color-text-lighter);
+            background: var(--color-background);
+        }
+
+        .search-bar {
+            position: relative;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-light);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .centro-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--color-background);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            color: var(--color-text);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .centro-badge:hover {
+            background: var(--color-border);
+        }
+
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .notification-icon:hover {
+            background: var(--color-background);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--color-danger);
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.125rem 0.375rem;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: var(--color-background);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .user-menu:hover {
+            background: var(--color-border);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-accent) 0%, #2563eb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: var(--color-card);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            min-width: 200px;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-dropdown.active {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--color-text);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background: var(--color-background);
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            color: var(--color-text-light);
+        }
+
+        /* Dashboard Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--color-sidebar);
+            color: white;
+            transition: var(--transition);
+            overflow-y: auto;
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+        }
+
+        .sidebar.collapsed {
+            width: 70px;
+        }
+
+        .sidebar-toggle {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-toggle button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .sidebar-toggle button:hover {
+            background: var(--color-sidebar-hover);
+        }
+
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+
+        .menu-item {
+            margin-bottom: 0.25rem;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.875rem 1.5rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-link:hover {
+            background: var(--color-sidebar-hover);
+            color: white;
+        }
+
+        .menu-link.active {
+            background: var(--color-sidebar-active);
+            color: white;
+        }
+
+        .menu-link i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.125rem;
+        }
+
+        .menu-text {
+            flex: 1;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .sidebar.collapsed .menu-text {
+            display: none;
+        }
+
+        .menu-arrow {
+            font-size: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .sidebar.collapsed .menu-arrow {
+            display: none;
+        }
+
+        .menu-link.expanded .menu-arrow {
+            transform: rotate(180deg);
+        }
+
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .submenu.active {
+            max-height: 1000px;
+        }
+
+        .submenu-link {
+            display: block;
+            padding: 0.75rem 1.5rem 0.75rem 4rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.8125rem;
+            transition: var(--transition);
+        }
+
+        .submenu-link:hover {
+            background: var(--color-sidebar-hover);
+            color: white;
+        }
+
+        .sidebar.collapsed .submenu {
+            display: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-x: hidden;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+        }
+
+        .breadcrumb a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--color-card);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--stat-color, var(--color-accent));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: var(--stat-bg, rgba(59, 130, 246, 0.1));
+            color: var(--stat-color, var(--color-accent));
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .stat-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .stat-change.positive {
+            color: var(--color-success);
+        }
+
+        .stat-change.negative {
+            color: var(--color-danger);
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--color-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .card-action-btn {
+            background: none;
+            border: none;
+            color: var(--color-text-light);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .card-action-btn:hover {
+            background: var(--color-background);
+            color: var(--color-accent);
+        }
+
+        .col-span-12 { grid-column: span 12; }
+        .col-span-8 { grid-column: span 8; }
+        .col-span-6 { grid-column: span 6; }
+        .col-span-4 { grid-column: span 4; }
+        .col-span-3 { grid-column: span 3; }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--color-background);
+        }
+
+        th {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--color-text);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 0.875rem;
+            color: var(--color-text);
+        }
+
+        tbody tr {
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background: var(--color-background);
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-badge.en-transito {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--color-en-transito);
+        }
+
+        .status-badge.entregado {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-entregado);
+        }
+
+        .status-badge.pendiente {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--color-pendiente);
+        }
+
+        .status-badge.retrasado {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--color-retrasado);
+        }
+
+        .status-badge.programado {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--color-programado);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-border);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-accent) 0%, #2563eb 100%);
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+
+        /* Chart Placeholder */
+        .chart-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            border: 2px dashed var(--color-border);
+        }
+
+        /* Activity Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--color-border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.25rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            border: 3px solid var(--color-card);
+            box-shadow: 0 0 0 2px var(--color-border);
+        }
+
+        .timeline-content {
+            background: var(--color-background);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-text {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-time {
+            font-size: 0.75rem;
+            color: var(--color-text-lighter);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--color-card);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            min-width: 300px;
+            animation: slideInRight 0.3s ease-out;
+            z-index: 1000;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        .toast-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .toast.success .toast-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-success);
+        }
+
+        .toast.error .toast-icon {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--color-danger);
+        }
+
+        .toast.info .toast-icon {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--color-accent);
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .toast-message {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                top: 0;
+                height: 100vh;
+                z-index: 200;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .col-span-8,
+            .col-span-6,
+            .col-span-4,
+            .col-span-3 {
+                grid-column: span 12;
+            }
+
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+            .search-bar {
+                order: 3;
+                width: 100%;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-logos {
+                display: none;
+            }
+
+            .centro-badge span {
+                display: none;
+            }
+
+            .user-menu span {
+                display: none;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: 2rem; }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         PANTALLA 1: LOGIN
+    ============================================ -->
+    <div id="loginScreen">
+        <div class="login-container">
+            <div class="logo-container">
+                <div class="logo-large">LOGO EMPRESA CLIENTE</div>
+                <div class="logo-medium">LOGO COLOMBIASOFTWARE</div>
+            </div>
+
+            <div class="error-message" id="loginError"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            class="form-input" 
+                            placeholder="Ingrese su usuario"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-input" 
+                            placeholder="Ingrese su contraseña"
+                            required
+                        >
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+
+                <div class="forgot-password">
+                    <a href="#" onclick="mostrarToast('Contacte al administrador del sistema', 'info'); return false;">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+            </form>
+
+            <div class="logo-small">LOGO SILOGTRAN</div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA 2: SELECCIÓN CENTRO DE COSTO
+    ============================================ -->
+    <div id="centroCostoScreen">
+        <div class="centro-container">
+            <div class="logo-container">
+                <div class="logo-large">LOGO EMPRESA CLIENTE</div>
+                <div class="logo-medium">LOGO SILOGTRAN</div>
+            </div>
+
+            <div class="welcome-message">
+                <h2>Bienvenido, <span id="nombreUsuario">Usuario</span></h2>
+                <p>Seleccione su centro de costo para continuar</p>
+            </div>
+
+            <div class="select-wrapper">
+                <select id="centroCostoSelect">
+                    <option value="">Seleccione un centro de costo</option>
+                    <option value="Bogotá">Centro de Costo Bogotá</option>
+                    <option value="Medellín">Centro de Costo Medellín</option>
+                    <option value="Cali">Centro de Costo Cali</option>
+                    <option value="Barranquilla">Centro de Costo Barranquilla</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="cerrarSesion()">
+                    <i class="fas fa-arrow-left"></i> Cerrar Sesión
+                </button>
+                <button class="btn btn-primary" onclick="continuarAlSistema()">
+                    Continuar al Sistema <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA 3: DASHBOARD
+    ============================================ -->
+    <div id="dashboardScreen">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()" style="background: none; border: none; cursor: pointer; padding: 0.5rem; border-radius: var(--radius-sm); transition: var(--transition);">
+                        <i class="fas fa-bars" style="font-size: 1.25rem; color: var(--color-text);"></i>
+                    </button>
+                    <div class="header-logos">
+                        <div class="header-logo-empresa">LOGO EMPRESA</div>
+                        <div class="header-logo-silogtran">SILOGTRAN</div>
+                    </div>
+                </div>
+
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar manifiestos, clientes, vehículos...">
+                </div>
+
+                <div class="header-right">
+                    <div class="centro-badge" onclick="mostrarCentroCosto()">
+                        <i class="fas fa-building"></i>
+                        <span id="centroCostoActual">Bogotá</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+                    </div>
+
+                    <div class="notification-icon">
+                        <i class="fas fa-bell" style="font-size: 1.25rem; color: var(--color-text);"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+
+                    <div class="user-menu" onclick="toggleUserDropdown()">
+                        <div class="user-avatar">JD</div>
+                        <span id="nombreUsuarioHeader">Juan Díaz</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--color-text-light);"></i>
+                        
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="dropdown-item">
+                                <i class="fas fa-user"></i>
+                                <span>Mi Perfil</span>
+                            </div>
+                            <div class="dropdown-item">
+                                <i class="fas fa-cog"></i>
+                                <span>Configuración</span>
+                            </div>
+                            <div class="dropdown-item" onclick="cerrarSesion()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Cerrar Sesión</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Layout -->
+        <div class="dashboard-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-toggle">
+                    <button onclick="toggleSidebar()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <nav class="sidebar-menu">
+                    <div class="menu-item">
+                        <a class="menu-link active" href="#" onclick="return false;">
+                            <i class="fas fa-home"></i>
+                            <span class="menu-text">Dashboard</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('basicos'); return false;">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span class="menu-text">Básicos</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-basicos">
+                            <a class="submenu-link" href="#" onclick="return false;">Actividad Económica</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Analista</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Autorización</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Banco</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Barrio</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cargo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Carrocería</a>
+                            <a class="submenu-link" href="#" onclick="return false;">CausaModulo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Ciudad</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Clase Vehículo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Color</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Empaque</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Empresa</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('calidad'); return false;">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="menu-text">Calidad</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-calidad">
+                            <a class="submenu-link" href="#" onclick="return false;">Actividades Calidad</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Auditoría</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Hallazgo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Mapa Proceso</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Motivo Hallazgo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Plan Auditoría</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Programa Auditoría</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Proyecto</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Quejas/Sugerencias</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('contable'); return false;">
+                            <i class="fas fa-calculator"></i>
+                            <span class="menu-text">Contable</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-contable">
+                            <a class="submenu-link" href="#" onclick="return false;">Activo Fijo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cierre Contable Sistema</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cierre Contable Mensual</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Clase Cuenta</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Configuración Cuenta Informe</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Consulta Contable</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cuenta</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Grupo Cuenta</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Medios Magnéticos</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('despacho'); return false;">
+                            <i class="fas fa-truck"></i>
+                            <span class="menu-text">Despacho</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-despacho">
+                            <a class="submenu-link" href="#" onclick="return false;">Agenda Comercial</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Atención Cliente</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Bloqueo Manifiesto</a>
+                            <a class="submenu-link" href="#" onclick="return false;">CheckList</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Comodato</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cotización</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cubicaje</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cumplimiento Manifiesto</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Entrega Contenedor</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Enturnamiento</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('financiero'); return false;">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span class="menu-text">Financiero</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-financiero">
+                            <a class="submenu-link" href="#" onclick="return false;">Caja</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Caja General</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cartera</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cartera Transportador</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Causación</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cierre Módulo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Comprobante Egreso</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Comprobante Ingreso</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Comprobante Retención Recepción</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Factura</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('gerencia'); return false;">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="menu-text">Gerencia</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-gerencia">
+                            <a class="submenu-link" href="#" onclick="return false;">Informes</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('indicadores'); return false;">
+                            <i class="fas fa-chart-bar"></i>
+                            <span class="menu-text">Indicadores</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-indicadores">
+                            <a class="submenu-link" href="#" onclick="return false;">Ind</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Indicadores Cliente</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('internacional'); return false;">
+                            <i class="fas fa-globe"></i>
+                            <span class="menu-text">Internacional</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-internacional">
+                            <a class="submenu-link" href="#" onclick="return false;">Cartaporte Carretera</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cumplido CartaPorte</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Declaración Tránsito Aduanero</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Manifiesto Carga Internacional</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('inventario'); return false;">
+                            <i class="fas fa-boxes"></i>
+                            <span class="menu-text">Inventario</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-inventario">
+                            <a class="submenu-link" href="#" onclick="return false;">Artículo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Bodega</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Estructura</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Indicadores</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Inventario CEDI</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Movimiento</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Movimiento Inventario</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Solicitud Alistamiento</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Ubicación</a>
+                            <a class="submenu-link" href="#" onclick="return false;">VIN</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Zona</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('maestros'); return false;">
+                            <i class="fas fa-users"></i>
+                            <span class="menu-text">Maestros</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-maestros">
+                            <a class="submenu-link" href="#" onclick="return false;">Aduana</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Agencia</a>
+                            <a class="submenu-link" href="#" onclick="return false;">API</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Aseguradora</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Auditorio Envío Correo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Bloqueo Cliente</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Bloqueo Tercero</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Bloqueo Vehículo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Buque</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Capacitación</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Centro Costo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Clasificación Flota</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cliente</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Consignatario</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Contenedor</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('mantenimiento'); return false;">
+                            <i class="fas fa-wrench"></i>
+                            <span class="menu-text">Mantenimiento</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-mantenimiento">
+                            <a class="submenu-link" href="#" onclick="return false;">Característica</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Clase Tarea</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Componente</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Concepto Costo Equipo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Costo Equipo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Costo Equipo Lote</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Costo Fijo Equipo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Orden Servicio</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Orden de Trabajo</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Sistema</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Tarea</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="#" onclick="toggleSubmenu('niif'); return false;">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span class="menu-text">NIIF</span>
+                            <i class="fas fa-chevron-down menu-arrow"></i>
+                        </a>
+                        <div class="submenu" id="submenu-niif">
+                            <a class="submenu-link" href="#" onclick="return false;">Cierre Contable NIIF</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Clase Cuenta NIIF</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Concepto NIIF</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Configuración Cuenta Informe NIIF</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Consulta Contable NIIF</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Cuenta NIIF</a>
+                            <a class="submenu-link" href="#" onclick="return false;">Grupo Cuenta NIIF</a>
+                        </div>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="page-header">
+                    <h1>Dashboard Principal</h1>
+                    <div class="breadcrumb">
+                        <a href="#" onclick="return false;">Inicio</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Dashboard</span>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card" style="--stat-color: var(--color-accent); --stat-bg: rgba(59, 130, 246, 0.1);">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">1,247</div>
+                                <div class="stat-label">Envíos Activos</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>12.5% vs mes anterior</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="--stat-color: var(--color-success); --stat-bg: rgba(16, 185, 129, 0.1);">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">98.2%</div>
+                                <div class="stat-label">Entregas a Tiempo</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>2.1% mejora</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="--stat-color: var(--color-warning); --stat-bg: rgba(245, 158, 11, 0.1);">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">342</div>
+                                <div class="stat-label">Vehículos en Ruta</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>8.3% más activos</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-shipping-fast"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card" style="--stat-color: var(--color-info); --stat-bg: rgba(6, 182, 212, 0.1);">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">$2.4M</div>
+                                <div class="stat-label">Facturación Mensual</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>15.8% incremento</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="content-grid">
+                    <!-- Manifiestos Recientes -->
+                    <div class="card col-span-8">
+                        <div class="card-header">
+                            <h3 class="card-title">Manifiestos Recientes</h3>
+                            <div class="card-actions">
+                                <button class="card-action-btn">
+                                    <i class="fas fa-filter"></i>
+                                </button>
+                                <button class="card-action-btn">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Manifiesto</th>
+                                        <th>Origen</th>
+                                        <th>Destino</th>
+                                        <th>Vehículo</th>
+                                        <th>Estado</th>
+                                        <th>Progreso</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>MAN-2025-0847</strong></td>
+                                        <td>Bogotá</td>
+                                        <td>Medellín</td>
+                                        <td>ABC-123</td>
+                                        <td>
+                                            <span class="status-badge en-transito">
+                                                <span class="status-dot"></span>
+                                                En Tránsito
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 65%;"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>MAN-2025-0846</strong></td>
+                                        <td>Cali</td>
+                                        <td>Barranquilla</td>
+                                        <td>XYZ-789</td>
+                                        <td>
+                                            <span class="status-badge entregado">
+                                                <span class="status-dot"></span>
+                                                Entregado
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 100%;"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>MAN-2025-0845</strong></td>
+                                        <td>Medellín</td>
+                                        <td>Cali</td>
+                                        <td>DEF-456</td>
+                                        <td>
+                                            <span class="status-badge pendiente">
+                                                <span class="status-dot"></span>
+                                                Pendiente
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 15%;"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>MAN-2025-0844</strong></td>
+                                        <td>Barranquilla</td>
+                                        <td>Bogotá</td>
+                                        <td>GHI-321</td>
+                                        <td>
+                                            <span class="status-badge retrasado">
+                                                <span class="status-dot"></span>
+                                                Retrasado
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 45%; background: var(--color-danger);"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>MAN-2025-0843</strong></td>
+                                        <td>Bogotá</td>
+                                        <td>Cartagena</td>
+                                        <td>JKL-654</td>
+                                        <td>
+                                            <span class="status-badge programado">
+                                                <span class="status-dot"></span>
+                                                Programado
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 0%; background: var(--color-programado);"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Actividad Reciente -->
+                    <div class="card col-span-4">
+                        <div class="card-header">
+                            <h3 class="card-title">Actividad Reciente</h3>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Nuevo Manifiesto Creado</div>
+                                    <div class="timeline-text">MAN-2025-0847 - Bogotá → Medellín</div>
+                                    <div class="timeline-time">Hace 15 minutos</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Entrega Completada</div>
+                                    <div class="timeline-text">MAN-2025-0846 entregado exitosamente</div>
+                                    <div class="timeline-time">Hace 1 hora</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Vehículo en Mantenimiento</div>
+                                    <div class="timeline-text">ABC-123 programado para revisión</div>
+                                    <div class="timeline-time">Hace 2 horas</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Nuevo Cliente Registrado</div>
+                                    <div class="timeline-text">Transportes del Norte S.A.S.</div>
+                                    <div class="timeline-time">Hace 3 horas</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Factura Generada</div>
+                                    <div class="timeline-text">FAC-2025-1234 por $2,450,000</div>
+                                    <div class="timeline-time">Hace 4 horas</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico de Rendimiento -->
+                    <div class="card col-span-6">
+                        <div class="card-header">
+                            <h3 class="card-title">Rendimiento Mensual</h3>
+                            <div class="card-actions">
+                                <button class="card-action-btn">
+                                    <i class="fas fa-calendar"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-area" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                            <div>Gráfico de Envíos por Mes</div>
+                        </div>
+                    </div>
+
+                    <!-- Top Rutas -->
+                    <div class="card col-span-6">
+                        <div class="card-header">
+                            <h3 class="card-title">Rutas Más Utilizadas</h3>
+                        </div>
+                        <div style="padding: 1rem 0;">
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-weight: 600; color: var(--color-text);">Bogotá → Medellín</span>
+                                    <span style="color: var(--color-text-light);">342 envíos</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-weight: 600; color: var(--color-text);">Cali → Barranquilla</span>
+                                    <span style="color: var(--color-text-light);">287 envíos</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 71%;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-weight: 600; color: var(--color-text);">Medellín → Cali</span>
+                                    <span style="color: var(--color-text-light);">234 envíos</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 58%;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-weight: 600; color: var(--color-text);">Bogotá → Cartagena</span>
+                                    <span style="color: var(--color-text-light);">198 envíos</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 49%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-weight: 600; color: var(--color-text);">Barranquilla → Bogotá</span>
+                                    <span style="color: var(--color-text-light);">156 envíos</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 39%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estado de Flota -->
+                    <div class="card col-span-4">
+                        <div class="card-header">
+                            <h3 class="card-title">Estado de Flota</h3>
+                        </div>
+                        <div style="padding: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--color-background); border-radius: var(--radius-md); margin-bottom: 1rem;">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.1); display: flex; align-items: center; justify-content: center; color: var(--color-success); font-size: 1.5rem;">
+                                        <i class="fas fa-truck"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--color-text);">En Ruta</div>
+                                        <div style="font-size: 0.875rem; color: var(--color-text-light);">342 vehículos</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--color-success);">68%</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--color-background); border-radius: var(--radius-md); margin-bottom: 1rem;">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(59, 130, 246, 0.1); display: flex; align-items: center; justify-content: center; color: var(--color-accent); font-size: 1.5rem;">
+                                        <i class="fas fa-parking"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--color-text);">Disponibles</div>
+                                        <div style="font-size: 0.875rem; color: var(--color-text-light);">124 vehículos</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--color-accent);">25%</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--color-background); border-radius: var(--radius-md);">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: rgba(245, 158, 11, 0.1); display: flex; align-items: center; justify-content: center; color: var(--color-warning); font-size: 1.5rem;">
+                                        <i class="fas fa-wrench"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--color-text);">Mantenimiento</div>
+                                        <div style="font-size: 0.875rem; color: var(--color-text-light);">34 vehículos</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--color-warning);">7%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Clientes -->
+                    <div class="card col-span-4">
+                        <div class="card-header">
+                            <h3 class="card-title">Top Clientes</h3>
+                        </div>
+                        <div style="padding: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 0; border-bottom: 1px solid var(--color-border);">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.875rem;">TC</div>
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--color-text); font-size: 0.875rem;">Transportes del Norte</div>
+                                        <div style="font-size: 0.75rem; color: var(--color-text-light);">156 envíos</div>
+                                    </div>
+                                </div>
+                                <div style="font-weight: 700; color: var(--color-accent);">$842K</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 0; border-bottom: 1px solid var(--color-border);">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.875rem;">LC</div>
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--color-text); font-size: 0.875rem;">Logística del Caribe</div>
+                                        <div style="font-size: 0.75rem; color: var(--color-text-light);">134 envíos</div>
+                                    </div>
+                                </div>
+                                <div style="font-weight: 700; color: var(--color-accent);">$723K</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 0; border-bottom: 1px solid var(--color-border);">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.875rem;">EC</div>
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--color-text); font-size: 0.875rem;">Express Cargo S.A.</div>
+                                        <div style="font-size: 0.75rem; color: var(--color-text-light);">98 envíos</div>
+                                    </div>
+                                </div>
+                                <div style="font-weight: 700; color: var(--color-accent);">$567K</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 0; border-bottom: 1px solid var(--color-border);">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.875rem;">MC</div>
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--color-text); font-size: 0.875rem;">Mercancías Colombia</div>
+                                        <div style="font-size: 0.75rem; color: var(--color-text-light);">87 envíos</div>
+                                    </div>
+                                </div>
+                                <div style="font-weight: 700; color: var(--color-accent);">$489K</div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 0;">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.875rem;">DP</div>
+                                    <div>
+                                        <div style="font-weight: 600; color: var(--color-text); font-size: 0.875rem;">Distribuciones Pacífico</div>
+                                        <div style="font-size: 0.75rem; color: var(--color-text-light);">76 envíos</div>
+                                    </div>
+                                </div>
+                                <div style="font-weight: 700; color: var(--color-accent);">$412K</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alertas -->
+                    <div class="card col-span-4">
+                        <div class="card-header">
+                            <h3 class="card-title">Alertas del Sistema</h3>
+                        </div>
+                        <div style="padding: 1rem 0;">
+                            <div style="display: flex; gap: 1rem; padding: 1rem; background: rgba(239, 68, 68, 0.05); border-left: 4px solid var(--color-danger); border-radius: var(--radius-md); margin-bottom: 1rem;">
+                                <i class="fas fa-exclamation-circle" style="color: var(--color-danger); font-size: 1.25rem;"></i>
+                                <div>
+                                    <div style="font-weight: 600; color: var(--color-text); margin-bottom: 0.25rem;">Manifiesto Retrasado</div>
+                                    <div style="font-size: 0.875rem; color: var(--color-text-light);">MAN-2025-0844 lleva 3 horas de retraso</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 1rem; padding: 1rem; background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--color-warning); border-radius: var(--radius-md); margin-bottom: 1rem;">
+                                <i class="fas fa-tools" style="color: var(--color-warning); font-size: 1.25rem;"></i>
+                                <div>
+                                    <div style="font-weight: 600; color: var(--color-text); margin-bottom: 0.25rem;">Mantenimiento Programado</div>
+                                    <div style="font-size: 0.875rem; color: var(--color-text-light);">5 vehículos requieren revisión esta semana</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 1rem; padding: 1rem; background: rgba(59, 130, 246, 0.05); border-left: 4px solid var(--color-accent); border-radius: var(--radius-md);">
+                                <i class="fas fa-info-circle" style="color: var(--color-accent); font-size: 1.25rem;"></i>
+                                <div>
+                                    <div style="font-weight: 600; color: var(--color-text); margin-bottom: 0.25rem;">Actualización Disponible</div>
+                                    <div style="font-size: 0.875rem; color: var(--color-text-light);">Nueva versión del sistema disponible</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title" id="toastTitle">Éxito</div>
+            <div class="toast-message" id="toastMessage">Operación completada</div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let usuarioActual = '';
+        let centroCostoActual = '';
+
+        // ============================================
+        // FUNCIONES DE NAVEGACIÓN
+        // ============================================
+
+        function mostrarLogin() {
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('centroCostoScreen').style.display = 'none';
+            document.getElementById('dashboardScreen').style.display = 'none';
+        }
+
+        function mostrarCentroCosto() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('centroCostoScreen').style.display = 'flex';
+            document.getElementById('dashboardScreen').style.display = 'none';
+        }
+
+        function mostrarDashboard() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('centroCostoScreen').style.display = 'none';
+            document.getElementById('dashboardScreen').style.display = 'block';
+        }
+
+        // ============================================
+        // FUNCIONES DE AUTENTICACIÓN
+        // ============================================
+
+        function validarLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            // Validación simple (en producción usar autenticación real)
+            if (username === '' || password === '') {
+                errorDiv.textContent = 'Por favor complete todos los campos';
+                errorDiv.style.display = 'block';
+                return false;
+            }
+
+            if (username === 'admin' && password === 'admin') {
+                usuarioActual = 'Juan Díaz';
+                document.getElementById('nombreUsuario').textContent = usuarioActual;
+                document.getElementById('nombreUsuarioHeader').textContent = usuarioActual;
+                mostrarCentroCosto();
+                mostrarToast('Inicio de sesión exitoso', 'success');
+            } else {
+                errorDiv.textContent = 'Usuario o contraseña incorrectos';
+                errorDiv.style.display = 'block';
+            }
+
+            return false;
+        }
+
+        function continuarAlSistema() {
+            const centroCosto = document.getElementById('centroCostoSelect').value;
+            
+            if (centroCosto === '') {
+                mostrarToast('Por favor seleccione un centro de costo', 'error');
+                return;
+            }
+
+            centroCostoActual = centroCosto;
+            document.getElementById('centroCostoActual').textContent = centroCosto;
+            mostrarDashboard();
+            mostrarToast(`Bienvenido al sistema - ${centroCosto}`, 'success');
+        }
+
+        function cerrarSesion() {
+            usuarioActual = '';
+            centroCostoActual = '';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('centroCostoSelect').value = '';
+            document.getElementById('loginError').style.display = 'none';
+            mostrarLogin();
+            mostrarToast('Sesión cerrada exitosamente', 'info');
+        }
+
+        function cambiarCentroCosto() {
+            mostrarCentroCosto();
+        }
+
+        // ============================================
+        // FUNCIONES DE UI
+        // ============================================
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+            
+            // En móvil, usar clase 'active' en lugar de 'collapsed'
+            if (window.innerWidth <= 1024) {
+                sidebar.classList.toggle('active');
+            }
+        }
+
+        function toggleSubmenu(menuId) {
+            const submenu = document.getElementById('submenu-' + menuId);
+            const menuLink = submenu.previousElementSibling;
+            
+            // Cerrar otros submenús
+            const allSubmenus = document.querySelectorAll('.submenu');
+            const allMenuLinks = document.querySelectorAll('.menu-link');
+            
+            allSubmenus.forEach(sub => {
+                if (sub !== submenu) {
+                    sub.classList.remove('active');
+                }
+            });
+            
+            allMenuLinks.forEach(link => {
+                if (link !== menuLink) {
+                    link.classList.remove('expanded');
+                }
+            });
+            
+            // Toggle el submenú actual
+            submenu.classList.toggle('active');
+            menuLink.classList.toggle('expanded');
+        }
+
+        function toggleUserDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function mostrarToast(mensaje, tipo = 'success') {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = toast.querySelector('.toast-icon i');
+
+            // Configurar tipo
+            toast.className = 'toast show ' + tipo;
+
+            // Configurar icono y título según tipo
+            if (tipo === 'success') {
+                toastIcon.className = 'fas fa-check-circle';
+                toastTitle.textContent = 'Éxito';
+            } else if (tipo === 'error') {
+                toastIcon.className = 'fas fa-times-circle';
+                toastTitle.textContent = 'Error';
+            } else if (tipo === 'info') {
+                toastIcon.className = 'fas fa-info-circle';
+                toastTitle.textContent = 'Información';
+            }
+
+            toastMessage.textContent = mensaje;
+
+            // Ocultar después de 3 segundos
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+
+        document.getElementById('loginForm').addEventListener('submit', validarLogin);
+
+        // Cerrar dropdown al hacer clic fuera
+        document.addEventListener('click', function(event) {
+            const userMenu = document.querySelector('.user-menu');
+            const dropdown = document.getElementById('userDropdown');
+            
+            if (!userMenu.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Cerrar sidebar en móvil al hacer clic fuera
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            
+            if (window.innerWidth <= 1024 && 
+                !sidebar.contains(event.target) && 
+                !event.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Responsive: ajustar sidebar en cambio de tamaño
+        window.addEventListener('resize', function() {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth > 1024) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Inicializar en pantalla de login
+        mostrarLogin();
+    </script>
+
+</body>
+</html>
